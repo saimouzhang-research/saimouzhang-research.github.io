@@ -7,6 +7,17 @@
     "linkedin": "https://www.linkedin.com/in/saimouzhang/",
     "scholar": "https://scholar.google.com/citations?user=-srXsyQAAAAJ&hl=en"
   },
+  "typedLead": "I study",
+  "typedWords": [
+    "salient entities",
+    "human-AI collaborative writing",
+    "entity-based authorship",
+    "discourse coherence",
+    "coherence relations in stories",
+    "writers’ sense of ownership",
+    "how AI shapes ideas",
+    "keystroke logs of writing"
+  ],
   "intro": [
     "Broadly speaking, I study how the linguistic and cognitive affordances provided by generative AI shape, and are shaped by, human-computer collaborative writing processes across genres and diverse populations. To do so, I use both experimental and computational approaches.",
     "Currently, I am investigating **entity-based authorship** in human-AI co-writing: who, the writer or the AI, first introduces the people, places, and things that a story is built around. Using keystroke logs from the CoAuthor dataset, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new entity to the earlier text. You are welcome to watch a brief talk on my research. [▶ Research Talk](https://youtu.be/dMZg9aDFwIY)",

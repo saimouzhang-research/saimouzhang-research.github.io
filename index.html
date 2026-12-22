@@ -222,6 +222,55 @@
       line-height: 1.6;
     }
 
+    /* Research interests, typed and erased one after another */
+    .typed {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: #344050;
+    }
+
+    .typed-box { display: grid; min-width: 0; }
+    .typed-box > * { grid-area: 1 / 1; }
+    .typed-size { visibility: hidden; }
+    .typed-now { color: var(--accent); }
+
+    .typed-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -0.18em;
+      background: var(--accent);
+      animation: caret 1s steps(1) infinite;
+    }
+
+    @keyframes caret { 50% { opacity: 0; } }
+    .paused .typed-caret { animation: none; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .typed-caret { display: none; } }
+
+    .typed-pause {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .typed-pause:hover { background: var(--soft); color: var(--accent); }
+    .typed-pause::before { content: ""; display: block; width: 8px; height: 10px; margin: auto; border: solid currentColor; border-width: 0 2.5px; }
+    .paused .typed-pause::before { width: 0; height: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
     .intro {
       margin-top: 18px;
       max-width: 920px;
@@ -729,6 +778,7 @@
       <div class="main-col" id="about">
         <div class="eyebrow">Academic homepage</div>
         <div data-part="intro"><!--intro--><h1>Saimou Zhang</h1>
+          <p class="typed" data-typed="[&quot;salient entities&quot;,&quot;human-AI collaborative writing&quot;,&quot;entity-based authorship&quot;,&quot;discourse coherence&quot;,&quot;coherence relations in stories&quot;,&quot;writers’ sense of ownership&quot;,&quot;how AI shapes ideas&quot;,&quot;keystroke logs of writing&quot;]"><span class="sr-only">I study salient entities, human-AI collaborative writing, entity-based authorship, discourse coherence, coherence relations in stories, writers’ sense of ownership, how AI shapes ideas, keystroke logs of writing.</span><span class="typed-box" aria-hidden="true"><span class="typed-size">I study human-AI collaborative writing|</span><span>I study <span class="typed-now">salient entities</span><span class="typed-caret"></span></span></span><button type="button" class="typed-pause" aria-label="Pause the typed words" hidden></button></p>
           <p class="intro">Broadly speaking, I study how the linguistic and cognitive affordances provided by generative AI shape, and are shaped by, human-computer collaborative writing processes across genres and diverse populations. To do so, I use both experimental and computational approaches.</p>
           <p class="intro">Currently, I am investigating <b>entity-based authorship</b> in human-AI co-writing: who, the writer or the AI, first introduces the people, places, and things that a story is built around. Using keystroke logs from the CoAuthor dataset, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new entity to the earlier text. You are welcome to watch a brief talk on my research. <a class="youtube-button" href="https://youtu.be/dMZg9aDFwIY" target="_blank" rel="noopener">▶ Research Talk</a></p>
           <p class="intro">My academic training is cross-disciplinary. Notwithstanding my studies in translation and the French language, my initial research interest lay in coherence in second language writing, though I spent a while delving into post-structuralist, Foucauldian sociology in education. Before long, I made a quantitative turn through statistics and linguistics. Nevertheless, questions of coherence and quantitative aesthetics have remained central to my interests, grounded in linguistic theory and newly enriched by LLM-based opportunities.</p><!--/intro--></div>
@@ -845,6 +895,7 @@
   <script src="site/render.js"></script>
   <script src="globe/globe.js"></script>
   <script src="site/authorship.js"></script>
+  <script src="site/typed.js"></script>
   <script src="site/site.js"></script>
 </body>
 </html>

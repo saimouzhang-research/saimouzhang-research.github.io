@@ -17,6 +17,7 @@
   ];
   const SECTIONS = [
     { title: "Name, photo and contact details", key: "profile", fields: [t("name", "Name"), { key: "photo", label: "Photo", type: "image" }, t("email", "Email"), t("role", "Current role"), t("linkedin", "LinkedIn address", { url: true }), t("scholar", "Google Scholar address", { url: true })] },
+    { title: "Typed words under your name", before: [t("typedLead", "Words that stay")], list: "typedWords", one: "phrase", plain: true, short: true },
     { title: "Introduction", list: "intro", one: "paragraph", plain: true },
     { title: "Key influences (globe)", before: [long("influencesNote", "Line above the globe")], list: "influences", one: "place", name: p => (p.people || []).map(x => x.name).join(", ") || p.city,
       fields: [{ key: "people", label: "People", type: "list", one: "person", name: p => p.name, fields: [t("name", "Name"), t("url", "Their university or personal page", { url: true }), long("text", "How they shaped your thinking")] },
@@ -118,7 +119,7 @@
       (s.before || []).forEach(f => fields.append(field(content, f)));
       if (s.list) listEditor(fields, content, s);
       (s.after || []).forEach(f => fields.append(field(content, f)));
-      return el("details", { className: "section", open: i === 1 }, el("summary", { textContent: s.title }), fields);
+      return el("details", { className: "section", open: s.list === "intro" }, el("summary", { textContent: s.title }), fields);
     }));
   }
 

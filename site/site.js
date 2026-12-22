@@ -1,6 +1,7 @@
 /* Fills the page from content.json and handles topics, the menu and gentle arrivals. */
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const written = new Map(); // what each part was last filled with
   let topic = null;
 
   window.applyContent = content => {
@@ -11,11 +12,13 @@
       if (!node || (name === "places" && window.setGlobeViews)) continue; // the globe draws its own list
       const fresh = document.createElement("template");
       fresh.innerHTML = `<!--${name}-->${html}<!--/${name}-->`;
-      if (node.innerHTML !== fresh.innerHTML) node.replaceChildren(fresh.content);
+      if (written.get(name) !== html) node.replaceChildren(fresh.content);
+      written.set(name, html);
     }
     window.setGlobeViews?.(views);
     const demo = document.getElementById("demo");
     demo.hidden = !content.showDemo;
+    window.startTyping();
     markTopic();
   };
 

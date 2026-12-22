@@ -31,6 +31,16 @@
   const icon = (url, name, path) => safeUrl(url) ? `<a class="icon-link" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></a>` : "";
   const row = (key, value) => value ? `<div class="sidebar-row"><div class="sidebar-key">${key}</div>${value}</div>` : "";
 
+  function typedLine(c) {
+    const words = list(c.typedWords).map(w => String(w).trim()).filter(Boolean);
+    if (!words.length) return "";
+    const longest = words.reduce((a, b) => b.length > a.length ? b : a);
+    const lead = esc(c.typedLead);
+    // The full list is for screen readers; the invisible longest phrase keeps the page from jumping
+    return `
+          <p class="typed" data-typed="${esc(JSON.stringify(words))}"><span class="sr-only">${lead} ${esc(words.join(", "))}.</span><span class="typed-box" aria-hidden="true"><span class="typed-size">${lead} ${esc(longest)}|</span><span>${lead} <span class="typed-now">${esc(words[0])}</span><span class="typed-caret"></span></span></span><button type="button" class="typed-pause" aria-label="Pause the typed words" hidden></button></p>`;
+  }
+
   function renderParts(c) {
     const p = c.profile || {}, name = esc(p.name);
     const used = new Set([...list(c.research), ...list(c.publications)].flatMap(x => list(x.topics)));
@@ -42,7 +52,7 @@
   ${row("Current role", p.role && `<div class="sidebar-value">${esc(p.role)}</div>`)}
   ${row("Links", `<div class="sidebar-links">${icon(p.linkedin, "LinkedIn", icons.linkedin)}${icon(p.scholar, "Google Scholar", icons.scholar)}</div>`)}
 `,
-      intro: `<h1>${name}</h1>` + list(c.intro).map(t => `
+      intro: `<h1>${name}</h1>` + typedLine(c) + list(c.intro).map(t => `
           <p class="intro">${text(t)}</p>`).join(""),
       note: text(c.influencesNote),
       places: list(c.influences).map(p => `
