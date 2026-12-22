@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saimou Zhang</title>
+  <meta name="description" content="Saimou Zhang, Ph.D. student in Linguistics at the University of Illinois Urbana-Champaign: discourse coherence, human-computer collaborative writing and generative AI." />
+  <link rel="canonical" href="https://saimouzhang-research.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Saimou Zhang" />
+  <meta property="og:description" content="Ph.D. student in Linguistics at the University of Illinois Urbana-Champaign. Discourse coherence, human-computer collaborative writing and generative AI." />
+  <meta property="og:url" content="https://saimouzhang-research.github.io/" />
+  <meta property="og:image" content="https://saimouzhang-research.github.io/photo-small.jpg" />
+  <meta name="twitter:card" content="summary" />
   <style>
     :root {
       --bg: #f8f8f7;
@@ -475,53 +483,129 @@
       padding: 22px;
     }
 
-    .world-map {
+    .globe {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px 28px;
+      align-items: center;
+    }
+
+    .globe-bar,
+    .globe-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .globe-bar { grid-column: 1 / -1; }
+    .globe-tools { justify-content: center; margin-top: 14px; }
+
+    .globe-bar button,
+    .globe-tools button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid #d7dce5;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #344050;
+      font: inherit;
+      font-size: 0.92rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .globe button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .globe-bar button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .globe-ball {
       position: relative;
-      width: 100%;
-      max-width: 900px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
-    .world-map-image {
+    .globe-canvas {
       display: block;
       width: 100%;
-      height: auto;
-      border-radius: 14px;
-      background: #fafafa;
+      aspect-ratio: 1;
     }
 
-    .map-pin {
+    .globe-surface {
       position: absolute;
-      width: 16px;
-      height: 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      inset: 0;
+      border-radius: 50%; /* touches outside the circle still scroll the page */
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .globe :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .place-list { display: grid; gap: 10px; }
+
+    .place-button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
       cursor: pointer;
-      transform: translate(-50%, -50%);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .map-pin:hover {
-      transform: translate(-50%, -50%) scale(1.15);
-      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18);
+    .place-button strong { display: block; font-size: 0.95rem; line-height: 1.45; }
+    .place-button span { font-size: 0.88rem; color: var(--muted); }
+
+    .place-back {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .pin-vancouver { top: 26.5%; left: 10.9%; }
-    .pin-urbana    { top: 30.5%; left: 17.0%; }
-    .pin-oxford    { top: 24.8%; left: 45.0%; }
-    .pin-edinburgh { top: 22.8%; left: 44.5%; }
-        
-    .mentor-detail {
-      margin-top: 22px;
-      padding-top: 18px;
+    .globe-panel h3 { margin: 2px 0 12px; }
+
+    .globe-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(37, 99, 235, 0.35);
+      text-underline-offset: 3px;
+    }
+
+    .globe-link:hover { text-decoration-color: currentColor; }
+
+    .place-facts {
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
+      font-size: 0.92rem;
     }
 
-    .mentor-detail h3 {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    .place-facts p { margin: 0 0 4px; }
+
+    .globe:not(.ready) .globe-bar,
+    .globe:not(.ready) .globe-stage { display: none; }
+
+    .nav-links a[aria-current="true"] { color: var(--accent); }
+
+    .uni-link:hover { color: var(--accent); }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    @media (max-width: 760px) {
+      .globe { grid-template-columns: minmax(0, 1fr); }
     }
 
     .mentor-detail-entry + .mentor-detail-entry {
@@ -594,7 +678,7 @@
   <main id="top" class="container">
     <section class="hero">
 <aside class="profile-card">
-  <img src="photo.jpg" alt="Saimou Zhang" class="profile-photo" />
+  <img src="photo-small.jpg" alt="Saimou Zhang" class="profile-photo" />
 
   <div class="sidebar-row">
     <div class="sidebar-key">Email</div>
@@ -668,23 +752,32 @@
 
         <section class="mentor-map-section">
           <div class="mentor-title">Key influences</div>
-          <p class="mentor-map-note">Click a location on the map to see how each professor has shaped my perspectives on discourse and coherence.</p>
+          <p class="mentor-map-note">Turn the globe in any direction and choose a pin to see how each professor has shaped my perspectives on discourse and coherence.</p>
 
           <div class="mentor-map-card">
-            <div class="world-map">
-              <img src="world-map.png" alt="World map showing mentors and intellectual influences" class="world-map-image" />
+            <div class="globe" id="globe">
+              <div class="globe-bar">
+                <button type="button" data-view="mentors" aria-pressed="true">Key influences</button>
+                <button type="button" data-view="path" aria-pressed="false">My academic path</button>
+              </div>
 
-              <button class="map-pin pin-vancouver" onclick="showMentor('vancouver')" aria-label="Show Vancouver mentors"></button>
-              <button class="map-pin pin-oxford" onclick="showMentor('oxford')" aria-label="Show Oxford mentor"></button>
-              <button class="map-pin pin-urbana" onclick="showMentor('urbana')" aria-label="Show Urbana-Champaign mentor"></button>
-              <button class="map-pin pin-edinburgh" onclick="showMentor('edinburgh')" aria-label="Show Edinburgh mentor"></button>
-            </div>
+              <div class="globe-stage">
+                <div class="globe-ball">
+                  <canvas class="globe-canvas" id="globe-canvas" aria-hidden="true"></canvas>
+                  <div class="globe-surface" id="globe-surface" tabindex="0" role="application" aria-label="Globe with places marked. Drag or use the arrow keys to turn it, plus and minus to zoom. The same places are listed beside it."></div>
+                </div>
+                <div class="globe-tools">
+                  <button type="button" id="globe-out" aria-label="Zoom out">−</button>
+                  <button type="button" id="globe-in" aria-label="Zoom in">+</button>
+                  <button type="button" id="globe-spin">Pause</button>
+                  <button type="button" id="globe-reset">Reset</button>
+                </div>
+              </div>
 
-            <div class="mentor-detail" id="mentor-detail">
-              <h3>Mentors and locations</h3>
-
+              <!-- Shown only if the globe cannot load. The live content is in globe/places.js -->
+              <div class="globe-panel" id="globe-panel">
               <div class="mentor-detail-entry">
-                <strong>Vancouver, Canada</strong>
+                <strong>Burnaby (Greater Vancouver), Canada</strong>
                 <p>Maite Taboada (SFU); Nancy Hedberg (SFU)</p>
               </div>
 
@@ -701,6 +794,7 @@
               <div class="mentor-detail-entry">
                 <strong>Edinburgh, United Kingdom</strong>
                 <p>Hannah Rohde (Edinburgh)</p>
+              </div>
               </div>
             </div>
           </div>
@@ -740,7 +834,7 @@
             <div class="trajectory-item">
               <img src="uiuc.jpg" alt="University of Illinois Urbana-Champaign campus" class="uni-photo" />
               <div>
-                <h3>University of Illinois Urbana-Champaign</h3>
+                <h3><a class="uni-link" href="https://illinois.edu/" target="_blank" rel="noopener">University of Illinois Urbana-Champaign</a></h3>
                 <div class="meta">Ph.D., Linguistics (Computational Linguistics track) · 2025–2030 expected</div>
               </div>
             </div>
@@ -748,7 +842,7 @@
             <div class="trajectory-item">
               <img src="uchicago.jpg" alt="University of Chicago campus" class="uni-photo" />
               <div>
-                <h3>University of Chicago</h3>
+                <h3><a class="uni-link" href="https://www.uchicago.edu/" target="_blank" rel="noopener">University of Chicago</a></h3>
                 <div class="meta">Visiting Student, Computer Science (hosted by Prof. Mina Lee) · 2026</div>
               </div>
             </div>
@@ -756,7 +850,7 @@
             <div class="trajectory-item">
               <img src="sfu.jpg" alt="Simon Fraser University campus" class="uni-photo" />
               <div>
-                <h3>Simon Fraser University</h3>
+                <h3><a class="uni-link" href="https://www.sfu.ca/" target="_blank" rel="noopener">Simon Fraser University</a></h3>
                 <div class="meta">B.Sc., Statistics major and Linguistics minor · 2018–2024</div>
               </div>
             </div>
@@ -764,7 +858,7 @@
             <div class="trajectory-item">
               <img src="ubc.jpg" alt="University of British Columbia campus" class="uni-photo" />
               <div>
-                <h3>University of British Columbia</h3>
+                <h3><a class="uni-link" href="https://www.ubc.ca/" target="_blank" rel="noopener">University of British Columbia</a></h3>
                 <div class="meta">M.Ed., Education (Applied Linguistics) · 2015–2018</div>
               </div>
             </div>
@@ -809,6 +903,7 @@
               <span class="news-year">2026</span>
               <span class="news-text">Presenting research on linguistic and cognitive empowerment via human-computer interaction datasets in the age of LLMs at SIG Writing Research School 2026 in Zürich, Switzerland.</span>
             </div>
+          </div>
         </section>
 
         <section id="publications" class="section section-card">
@@ -891,47 +986,23 @@
     </section>
   </main>
 
+  <script src="globe/vendor/d3-array.min.js"></script>
+  <script src="globe/vendor/d3-geo.min.js"></script>
+  <script src="globe/vendor/topojson-client.min.js"></script>
+  <script src="globe/places.js"></script>
+  <script src="globe/globe.js"></script>
   <script>
-    function showMentor(location) {
-      const detail = document.getElementById("mentor-detail");
-
-      const content = {
-        vancouver: `
-          <h3>Vancouver, Canada</h3>
-          <div class="mentor-detail-entry">
-            <strong>Maite Taboada (SFU)</strong>
-            <p>Rhetorical Structure Theory (RST) and discourse coherence annotation.</p>
-          </div>
-          <div class="mentor-detail-entry">
-            <strong>Nancy Hedberg (SFU)</strong>
-            <p>Cognitive status and referring expressions across languages.</p>
-          </div>
-        `,
-        oxford: `
-          <h3>Oxford, United Kingdom</h3>
-          <div class="mentor-detail-entry">
-            <strong>Daniel Altshuler (Oxford)</strong>
-            <p>Segmented Discourse Representation Theory (SDRT), especially for discourse structure and interpretation in literature.</p>
-          </div>
-        `,
-        urbana: `
-          <h3>Urbana-Champaign, United States</h3>
-          <div class="mentor-detail-entry">
-            <strong>Aleksandre Maskharashvili (UIUC)</strong>
-            <p>LLM-based approaches to investigate discourse coherence.</p>
-          </div>
-        `,
-        edinburgh: `
-          <h3>Edinburgh, United Kingdom</h3>
-          <div class="mentor-detail-entry">
-            <strong>Hannah Rohde (Edinburgh)</strong>
-            <p>Broader perspectives on coherence and discourse processing.</p>
-          </div>
-        `
-      };
-
-      detail.innerHTML = content[location];
+    // Highlight the section being read in the top menu
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const navSections = navLinks.map(a => document.querySelector(a.hash));
+    function markSection() {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let current = atEnd ? navSections.length - 1 : 0;
+      if (!atEnd) navSections.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) current = i; });
+      navLinks.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     }
+    addEventListener('scroll', markSection, { passive: true });
+    markSection();
   </script>
 </body>
 </html>
