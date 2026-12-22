@@ -46,7 +46,7 @@
           <p class="intro">${text(t)}</p>`).join(""),
       note: text(c.influencesNote),
       places: list(c.influences).map(p => `
-                <div class="mentor-detail-entry"><strong>${esc(p.city)}</strong><p>${list(p.people).map(x => anchor(esc(x.name), x.url, "globe-link")).join("; ")} (${anchor(esc(p.university), p.universityUrl, "globe-link")})</p></div>`).join(""),
+                <div class="mentor-detail-entry"><strong>${esc(p.city)}</strong><p>${list(p.people).map(x => anchor(esc(x.name), x.url, "globe-link")).join("; ")} (${esc(p.university)})</p></div>`).join(""),
       topics: list(c.topics).map(t => used.has(t) ? `<button type="button" class="chip" data-topic="${esc(t)}" aria-pressed="false">${esc(t)}</button>` : `<span class="chip">${esc(t)}</span>`).join("\n          "),
       research: list(c.research).map(r => `
             <div class="research-item" data-topics="${topicData(r.topics)}"><h3>${esc(r.title)}</h3><p>${text(r.text)}</p>${tags(r.topics)}</div>`).join(""),
@@ -78,12 +78,12 @@
   }
 
   function globeViews(c) {
-    const place = (p, more) => ({ lat: parseFloat(p.lat), lon: parseFloat(p.lon), label: p.pin || p.school || p.city || "", side: p.side, title: p.city, building: p.building, map: p.mapSearch || p.building || p.city, ...more });
+    const place = (p, more) => ({ lat: parseFloat(p.lat), lon: parseFloat(p.lon), label: p.pin || p.school || p.city || "", side: p.side, title: p.city, building: p.building, map: p.mapSearch || p.building, ...more });
     const start = e => parseInt((String(e.dates).match(/\d{4}/) || [9999])[0], 10);
     const stops = list(c.education).map((e, i) => ({ e, i })).filter(s => hasPlace(s.e)).sort((a, b) => start(a.e) - start(b.e));
     return {
       mentors: { places: list(c.influences).filter(hasPlace).map(p => place(p, {
-        uni: p.university, uniUrl: safeUrl(p.universityUrl), dept: p.department, deptUrl: safeUrl(p.departmentUrl),
+        uni: p.university,
         people: list(p.people).map(x => ({ name: x.name, url: safeUrl(x.url), text: x.text })) })), routes: [] },
       path: { places: stops.map(({ e, i }) => place(e, { index: i, uni: e.school, uniUrl: safeUrl(e.url), people: [{ name: e.dates, text: e.degree }] })),
         routes: stops.slice(1).map((_, i) => [i, i + 1]) }

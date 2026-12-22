@@ -206,10 +206,9 @@
         el("strong", {}, x.url ? link(x.name, x.url) : x.name), el("p", { textContent: x.text })));
     }
     const facts = el("div", { className: "place-facts" });
-    if (p.uni) facts.append(el("p", {}, link(p.uni, p.uniUrl)));
-    if (p.dept) facts.append(el("p", {}, link(p.dept, p.deptUrl)));
+    if (p.uni) facts.append(el("p", {}, p.uniUrl ? link(p.uni, p.uniUrl) : p.uni));
     if (p.building) facts.append(el("p", { textContent: p.building }));
-    facts.append(el("p", {}, link(p.building ? "Building on map" : "City on map", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map))));
+    if (p.map) facts.append(el("p", {}, link("Building on map", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map))));
     panel.append(facts);
   }
   function select(p, focus) {

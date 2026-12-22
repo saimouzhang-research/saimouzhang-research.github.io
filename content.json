@@ -21,11 +21,6 @@
       "lat": 49.28017,
       "lon": -122.91678,
       "university": "Simon Fraser University",
-      "universityUrl": "https://www.sfu.ca/",
-      "department": "Linguistics",
-      "departmentUrl": "https://www.sfu.ca/linguistics.html",
-      "building": "Robert C. Brown Hall",
-      "mapSearch": "Robert C. Brown Hall, Simon Fraser University, Burnaby",
       "people": [
         {
           "name": "Maite Taboada",
@@ -46,11 +41,6 @@
       "lat": 40.10621,
       "lon": -88.22617,
       "university": "University of Illinois Urbana-Champaign",
-      "universityUrl": "https://illinois.edu/",
-      "department": "Linguistics",
-      "departmentUrl": "https://linguistics.illinois.edu/",
-      "building": "Literatures, Cultures & Linguistics Building",
-      "mapSearch": "707 S Mathews Ave, Urbana, IL 61801",
       "people": [
         {
           "name": "Aleksandre Maskharashvili",
@@ -66,11 +56,6 @@
       "lat": 55.94519,
       "lon": -3.18782,
       "university": "University of Edinburgh",
-      "universityUrl": "https://www.ed.ac.uk/",
-      "department": "Philosophy, Psychology & Language Sciences",
-      "departmentUrl": "https://ppls.ed.ac.uk/",
-      "building": "Dugald Stewart Building",
-      "mapSearch": "Dugald Stewart Building, 3 Charles Street, Edinburgh EH8 9AD",
       "people": [
         {
           "name": "Hannah Rohde",
@@ -86,11 +71,6 @@
       "lat": 51.76002,
       "lon": -1.26387,
       "university": "University of Oxford",
-      "universityUrl": "https://www.ox.ac.uk/",
-      "department": "Linguistics, Philology & Phonetics",
-      "departmentUrl": "https://www.ling-phil.ox.ac.uk/",
-      "building": "Schwarzman Centre for the Humanities",
-      "mapSearch": "Schwarzman Centre for the Humanities, Woodstock Road, Oxford OX2 6GG",
       "people": [
         {
           "name": "Daniel Altshuler",

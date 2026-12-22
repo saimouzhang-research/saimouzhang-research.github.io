@@ -13,18 +13,17 @@
     t("city", "City shown"), t("pin", "Short label on the globe"),
     { key: "side", label: "Label sits", type: "choice", options: [["right", "Right of the pin"], ["left", "Left of the pin"]] },
     { key: "lat", label: "Latitude", type: "number", min: -90, max: 90, note: "In Google Maps, right-click the building and click the two numbers to copy them. The first is the latitude." },
-    { key: "lon", label: "Longitude", type: "number", min: -180, max: 180 },
-    t("building", "Building"), t("mapSearch", "Address for the map link")
+    { key: "lon", label: "Longitude", type: "number", min: -180, max: 180 }
   ];
   const SECTIONS = [
     { title: "Name, photo and contact details", key: "profile", fields: [t("name", "Name"), { key: "photo", label: "Photo", type: "image" }, t("email", "Email"), t("role", "Current role"), t("linkedin", "LinkedIn address", { url: true }), t("scholar", "Google Scholar address", { url: true })] },
     { title: "Introduction", list: "intro", one: "paragraph", plain: true },
     { title: "Key influences (globe)", before: [long("influencesNote", "Line above the globe")], list: "influences", one: "place", name: p => (p.people || []).map(x => x.name).join(", ") || p.city,
-      fields: [{ key: "people", label: "People", type: "list", one: "person", name: p => p.name, fields: [t("name", "Name"), t("url", "Their page", { url: true }), long("text", "How they shaped your thinking")] },
-        t("university", "University"), t("universityUrl", "University page", { url: true }), t("department", "Department"), t("departmentUrl", "Department page", { url: true }), ...position] },
+      fields: [{ key: "people", label: "People", type: "list", one: "person", name: p => p.name, fields: [t("name", "Name"), t("url", "Their university or personal page", { url: true }), long("text", "How they shaped your thinking")] },
+        t("university", "University"), ...position] },
     { title: "Topics", list: "topics", one: "topic", plain: true, short: true },
     { title: "Research", list: "research", one: "research area", name: r => r.title, fields: [t("title", "Title"), long("text", "Text"), topics], after: [{ key: "showCoherenceDemo", label: "Show the sentence-shuffling demo", type: "check" }] },
-    { title: "Education", list: "education", one: "school", name: e => e.school, fields: [t("school", "School"), t("url", "School page", { url: true }), t("degree", "Degree or role"), t("dates", "Dates"), { key: "logo", label: "Logo", type: "image" }, ...position] },
+    { title: "Education", list: "education", one: "school", name: e => e.school, fields: [t("school", "School"), t("url", "School page", { url: true }), t("degree", "Degree or role"), t("dates", "Dates"), { key: "logo", label: "Logo", type: "image" }, ...position, t("building", "Building"), t("mapSearch", "Address for the map link")] },
     { title: "News", list: "news", one: "news item", name: n => n.text, fields: [t("year", "Year"), long("text", "Text")] },
     { title: "Publications", list: "publications", one: "publication", name: p => p.title, fields: [t("title", "Title"), t("url", "Link to the paper", { url: true }), long("authors", "Authors", { note: "Put your own name between ** and ** to make it bold." }), t("venue", "Journal or book"), t("year", "Year"), topics] },
     { title: "Contact", before: [long("contact", "Text")] }
