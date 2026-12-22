@@ -20,7 +20,7 @@
   ],
   "intro": [
     "Broadly speaking, I study how the linguistic and cognitive affordances provided by generative AI shape, and are shaped by, human-computer collaborative writing processes across genres and diverse populations. To do so, I use both experimental and computational approaches.",
-    "Currently, I am investigating **entity-based authorship** in human-AI co-writing: who, the writer or the AI, first introduces the people, places, and things that a story is built around. Using keystroke logs from the CoAuthor dataset, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new entity to the earlier text.",
+    "Currently, I am investigating **entity-based authorship** in human-AI co-writing: who, the writer or the AI, first introduces the salient entities, the people, places, and things that a story is built around. Using keystroke logs, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new salient entity to the earlier text.",
     "My academic training is cross-disciplinary. Notwithstanding my studies in translation and the French language, my initial research interest lay in coherence in second language writing, though I spent a while delving into post-structuralist, Foucauldian sociology in education. Before long, I made a quantitative turn through statistics and linguistics. Nevertheless, questions of coherence and quantitative aesthetics have remained central to my interests, grounded in linguistic theory and newly enriched by LLM-based opportunities."
   ],
   "influencesNote": "Turn the globe in any direction and choose a pin to see how each professor has shaped my perspectives on discourse and coherence.",
@@ -101,7 +101,7 @@
   "research": [
     {
       "title": "Entity-based authorship in human-AI co-writing",
-      "text": "Measuring who introduces a story’s key people, places, and things, and testing whether this explains writers’ sense of ownership, and of the AI’s help with ideas, beyond what sentence counts show.",
+      "text": "Measuring who introduces a story’s salient entities (its key people, places, and things) and testing whether this explains writers’ sense of ownership, and of the AI’s help with ideas, beyond what sentence counts show.",
       "topics": [
         "Computational Linguistics",
         "Language & HCI"
@@ -109,7 +109,7 @@
     },
     {
       "title": "Computational discourse coherence",
-      "text": "Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches. I currently compare how writers and AI tie new entities into a story through cause-effect, contiguity, and resemblance relations.",
+      "text": "Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches. I currently compare how writers and AI tie new salient entities into a story through cause-effect, contiguity, and resemblance relations.",
       "topics": [
         "Computational Linguistics",
         "Discourse & Coherence"
