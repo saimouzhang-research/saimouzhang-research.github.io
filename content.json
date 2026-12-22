@@ -100,16 +100,8 @@
   ],
   "research": [
     {
-      "title": "Entity-based authorship in human-AI co-writing",
-      "text": "Measuring who introduces a story’s salient entities (its key people, places, and things) and testing whether this explains writers’ sense of ownership, and of the AI’s help with ideas, beyond what sentence counts show.",
-      "topics": [
-        "Computational Linguistics",
-        "Language & HCI"
-      ]
-    },
-    {
       "title": "Computational discourse coherence",
-      "text": "Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches. I currently compare how writers and AI tie new salient entities into a story through cause-effect, contiguity, and resemblance relations.",
+      "text": "Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches.",
       "topics": [
         "Computational Linguistics",
         "Discourse & Coherence"
