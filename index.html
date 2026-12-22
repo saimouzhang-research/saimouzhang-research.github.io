@@ -683,38 +683,6 @@
 
     button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* Authorship demo */
-    .demo { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
-    .demo > p { margin: 6px 0 14px; color: #465366; font-size: 0.96rem; }
-    .demo ol { list-style: none; display: grid; gap: 8px; margin: 16px 0; padding: 0; }
-    .demo li { display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; border-radius: 12px; background: #eaf1ff; }
-    .demo li.ai { background: #f8ecd4; }
-    .demo .line { flex: 1; min-width: 0; line-height: 1.6; }
-    .demo mark { padding: 1px 5px; border-radius: 6px; background: #ffffff; color: inherit; font-weight: 600; }
-    .demo button {
-      min-width: 84px;
-      min-height: 44px;
-      padding: 8px 16px;
-      border: 1px solid #d7dce5;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #344050;
-      font: inherit;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .demo li button { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-    .demo li.ai button { border-color: #8a5a10; color: #8a5a10; }
-    .demo button:hover { border-color: var(--text); }
-    .shares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 14px; }
-    .shares > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: end; font-size: 0.92rem; line-height: 1.4; }
-    .shares b { font-size: 1.3rem; line-height: 1; }
-    .bar { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: #ecd5a6; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: var(--accent); transition: width 0.3s ease; }
-    .demo .note { margin: 10px 0 0; font-size: 0.84rem; color: var(--muted); }
-
-    @media (max-width: 640px) { .shares { grid-template-columns: minmax(0, 1fr); } }
-
     .arriving { opacity: 0; transform: translateY(18px); }
     .arrived { transition: opacity 0.5s ease, transform 0.5s ease; }
 
@@ -778,9 +746,9 @@
       <div class="main-col" id="about">
         <div class="eyebrow">Academic homepage</div>
         <div data-part="intro"><!--intro--><h1>Saimou Zhang</h1>
-          <p class="typed" data-typed="[&quot;salient entities&quot;,&quot;human-AI collaborative writing&quot;,&quot;entity-based authorship&quot;,&quot;discourse coherence&quot;,&quot;coherence relations in stories&quot;,&quot;writers’ sense of ownership&quot;,&quot;how AI shapes ideas&quot;,&quot;keystroke logs of writing&quot;]"><span class="sr-only">I study salient entities, human-AI collaborative writing, entity-based authorship, discourse coherence, coherence relations in stories, writers’ sense of ownership, how AI shapes ideas, keystroke logs of writing.</span><span class="typed-box" aria-hidden="true"><span class="typed-size">I study human-AI collaborative writing|</span><span>I study <span class="typed-now">salient entities</span><span class="typed-caret"></span></span></span><button type="button" class="typed-pause" aria-label="Pause the typed words" hidden></button></p>
+          <p class="typed" data-typed="[&quot;salient entities&quot;,&quot;human-AI collaborative writing&quot;,&quot;discourse coherence&quot;,&quot;how people write with AI&quot;,&quot;writing assessment&quot;,&quot;AI for education&quot;]"><span class="sr-only">I study salient entities, human-AI collaborative writing, discourse coherence, how people write with AI, writing assessment, AI for education.</span><span class="typed-box" aria-hidden="true"><span class="typed-size">I study human-AI collaborative writing|</span><span>I study <span class="typed-now">salient entities</span><span class="typed-caret"></span></span></span><button type="button" class="typed-pause" aria-label="Pause the typed words" hidden></button></p>
           <p class="intro">Broadly speaking, I study how the linguistic and cognitive affordances provided by generative AI shape, and are shaped by, human-computer collaborative writing processes across genres and diverse populations. To do so, I use both experimental and computational approaches.</p>
-          <p class="intro">Currently, I am investigating <b>entity-based authorship</b> in human-AI co-writing: who, the writer or the AI, first introduces the people, places, and things that a story is built around. Using keystroke logs from the CoAuthor dataset, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new entity to the earlier text. You are welcome to watch a brief talk on my research. <a class="youtube-button" href="https://youtu.be/dMZg9aDFwIY" target="_blank" rel="noopener">▶ Research Talk</a></p>
+          <p class="intro">Currently, I am investigating how people and AI write together, and what makes the resulting texts coherent. You are welcome to watch a brief talk on my research. <a class="youtube-button" href="https://youtu.be/dMZg9aDFwIY" target="_blank" rel="noopener">▶ Research Talk</a></p>
           <p class="intro">My academic training is cross-disciplinary. Notwithstanding my studies in translation and the French language, my initial research interest lay in coherence in second language writing, though I spent a while delving into post-structuralist, Foucauldian sociology in education. Before long, I made a quantitative turn through statistics and linguistics. Nevertheless, questions of coherence and quantitative aesthetics have remained central to my interests, grounded in linguistic theory and newly enriched by LLM-based opportunities.</p><!--/intro--></div>
 
         <section class="mentor-map-section">
@@ -825,11 +793,9 @@
         <section id="research" class="section section-card">
           <h2>Research</h2>
           <div class="research-list" data-part="research"><!--research-->
-            <div class="research-item" data-topics="[&quot;Computational Linguistics&quot;,&quot;Language &amp; HCI&quot;]"><h3>Entity-based authorship in human-AI co-writing</h3><p>Measuring who introduces a story’s key people, places, and things, and testing whether this explains writers’ sense of ownership, and of the AI’s help with ideas, beyond what sentence counts show.</p><div class="tags"><button type="button" class="tag" data-topic="Computational Linguistics" aria-pressed="false">Computational Linguistics</button><button type="button" class="tag" data-topic="Language &amp; HCI" aria-pressed="false">Language &amp; HCI</button></div></div>
-            <div class="research-item" data-topics="[&quot;Computational Linguistics&quot;,&quot;Discourse &amp; Coherence&quot;]"><h3>Computational discourse coherence</h3><p>Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches. I currently compare how writers and AI tie new entities into a story through cause-effect, contiguity, and resemblance relations.</p><div class="tags"><button type="button" class="tag" data-topic="Computational Linguistics" aria-pressed="false">Computational Linguistics</button><button type="button" class="tag" data-topic="Discourse &amp; Coherence" aria-pressed="false">Discourse &amp; Coherence</button></div></div>
+            <div class="research-item" data-topics="[&quot;Computational Linguistics&quot;,&quot;Discourse &amp; Coherence&quot;]"><h3>Computational discourse coherence</h3><p>Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches.</p><div class="tags"><button type="button" class="tag" data-topic="Computational Linguistics" aria-pressed="false">Computational Linguistics</button><button type="button" class="tag" data-topic="Discourse &amp; Coherence" aria-pressed="false">Discourse &amp; Coherence</button></div></div>
             <div class="research-item" data-topics="[&quot;Language &amp; HCI&quot;,&quot;Psycholinguistics&quot;]"><h3>Human-computer interaction for writing</h3><p>Exploring how people think, write, and learn with AI systems and language technologies.</p><div class="tags"><button type="button" class="tag" data-topic="Language &amp; HCI" aria-pressed="false">Language &amp; HCI</button><button type="button" class="tag" data-topic="Psycholinguistics" aria-pressed="false">Psycholinguistics</button></div></div>
             <div class="research-item" data-topics="[&quot;Writing Assessment&quot;]"><h3>Writing assessment and educational NLP</h3><p>Studying how computational methods and AI tools can support evaluation, feedback, and writer development.</p><div class="tags"><button type="button" class="tag" data-topic="Writing Assessment" aria-pressed="false">Writing Assessment</button></div></div><!--/research--></div>
-          <div class="demo" id="demo" hidden></div>
         </section>
 
         <section id="education" class="section section-card">
@@ -894,7 +860,6 @@
   <script src="globe/vendor/topojson-client.min.js"></script>
   <script src="site/render.js"></script>
   <script src="globe/globe.js"></script>
-  <script src="site/authorship.js"></script>
   <script src="site/typed.js"></script>
   <script src="site/site.js"></script>
 </body>

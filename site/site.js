@@ -16,8 +16,6 @@
       written.set(name, html);
     }
     window.setGlobeViews?.(views);
-    const demo = document.getElementById("demo");
-    demo.hidden = !content.showDemo;
     window.startTyping();
     markTopic();
   };
