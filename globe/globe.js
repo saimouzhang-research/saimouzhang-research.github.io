@@ -1,14 +1,14 @@
-/* Interactive globe: drag to turn it in any direction, pinch or +/- to zoom. Content is in places.js. */
+/* Interactive globe: drag to turn it in any direction, pinch or +/- to zoom. Its places come from content.json. */
 (() => {
   const root = document.getElementById("globe");
   const canvas = document.getElementById("globe-canvas");
   const surface = document.getElementById("globe-surface"); // round, takes the touches
   const panel = document.getElementById("globe-panel");
   const spinButton = document.getElementById("globe-spin");
-  if (!root || !window.d3 || !window.topojson || !window.GLOBE_VIEWS) return;
+  if (!root || !window.d3 || !window.topojson) return;
 
   const ctx = canvas.getContext("2d");
-  const views = window.GLOBE_VIEWS;
+  let views = { mentors: { places: [], routes: [] }, path: { places: [], routes: [] } };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MIN_ZOOM = 1, MAX_ZOOM = 24, RAD = Math.PI / 180;
   const COLORS = {
@@ -109,10 +109,10 @@
     shade.addColorStop(0, "rgba(82,54,20,0)"); shade.addColorStop(1, "rgba(82,54,20,.3)");
     ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.fillStyle = shade; ctx.fill();
 
-    const { places, routes } = views[view], byId = id => places.find(p => p.id === id);
+    const { places, routes } = views[view];
     ctx.strokeStyle = COLORS.pin; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
     for (const [a, b] of routes) {
-      const from = byId(a), to = byId(b);
+      const from = places[a], to = places[b];
       ctx.beginPath(); path({ type: "LineString", coordinates: [[from.lon, from.lat], [to.lon, to.lat]] }); ctx.stroke();
     }
     ctx.restore();
@@ -282,13 +282,26 @@
   document.getElementById("globe-out").onclick = () => zoomBy(1 / 1.6);
   document.getElementById("globe-reset").onclick = reset;
   spinButton.onclick = () => setSpin(!spinning);
-  for (const tab of root.querySelectorAll("[data-view]")) {
-    tab.onclick = () => {
-      view = tab.dataset.view;
-      root.querySelectorAll("[data-view]").forEach(t => t.setAttribute("aria-pressed", t === tab));
-      reset();
-    };
+  const tabs = root.querySelectorAll("[data-view]");
+  function setView(name) {
+    view = name;
+    tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.view === name));
   }
+  tabs.forEach(tab => { tab.onclick = () => { setView(tab.dataset.view); reset(); }; });
+
+  window.setGlobeViews = next => {
+    const at = views[view].places.indexOf(selected);
+    views = next;
+    selected = views[view].places[at] || null;
+    root.classList.add("ready");
+    showPanel(); request();
+  };
+  window.showOnGlobe = (name, index) => {
+    const place = views[name].places.find(p => p.index === index);
+    if (!place) return;
+    setView(name); select(place);
+    root.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+  };
 
   /* ---------- Start ---------- */
   let onScreen = true;
@@ -305,8 +318,7 @@
     land: topojson.merge(world, world.objects.countries.geometries),
     borders: topojson.mesh(world, world.objects.countries, (a, b) => a !== b)
   }));
-  root.classList.add("ready");
-  showPanel(); setSpin(spinning);
+  setSpin(spinning);
   load("globe/data/countries-110m.json").then(m => { maps.low = m; request(); })
     .then(() => load("globe/data/countries-50m.json")).then(m => { maps.high = m; request(); })
     .catch(error => console.warn("Globe map data did not load", error));
