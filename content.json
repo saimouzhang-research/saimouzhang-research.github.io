@@ -1,0 +1,236 @@
+{
+  "profile": {
+    "name": "Saimou Zhang",
+    "photo": "photo-small.jpg",
+    "email": "saimouz2@illinois.edu",
+    "role": "Ph.D. Student, Linguistics",
+    "linkedin": "https://www.linkedin.com/in/saimouzhang/",
+    "scholar": "https://scholar.google.com/citations?user=-srXsyQAAAAJ&hl=en"
+  },
+  "typedLead": "I study",
+  "typedWords": [
+    "salient entities",
+    "human-AI collaborative writing",
+    "entity-based authorship",
+    "discourse coherence",
+    "coherence relations in stories",
+    "writers’ sense of ownership",
+    "how AI shapes ideas",
+    "keystroke logs of writing"
+  ],
+  "intro": [
+    "Broadly speaking, I study how the linguistic and cognitive affordances provided by generative AI shape, and are shaped by, human-computer collaborative writing processes across genres and diverse populations. To do so, I use both experimental and computational approaches.",
+    "Currently, I am investigating **entity-based authorship** in human-AI co-writing: who, the writer or the AI, first introduces the people, places, and things that a story is built around. Using keystroke logs from the CoAuthor dataset, I compare this measure with the usual count of who wrote which sentences. I ask whether it helps explain how much writers feel that the story is theirs and how much they feel that the AI helped them come up with ideas. I also ask whether writers and AI use different coherence relations to connect a new entity to the earlier text. You are welcome to watch a brief talk on my research. [▶ Research Talk](https://youtu.be/dMZg9aDFwIY)",
+    "My academic training is cross-disciplinary. Notwithstanding my studies in translation and the French language, my initial research interest lay in coherence in second language writing, though I spent a while delving into post-structuralist, Foucauldian sociology in education. Before long, I made a quantitative turn through statistics and linguistics. Nevertheless, questions of coherence and quantitative aesthetics have remained central to my interests, grounded in linguistic theory and newly enriched by LLM-based opportunities."
+  ],
+  "influencesNote": "Turn the globe in any direction and choose a pin to see how each professor has shaped my perspectives on discourse and coherence.",
+  "influences": [
+    {
+      "city": "Burnaby (Greater Vancouver), Canada",
+      "pin": "Taboada · Hedberg",
+      "side": "left",
+      "lat": 49.28017,
+      "lon": -122.91678,
+      "university": "Simon Fraser University",
+      "people": [
+        {
+          "name": "Maite Taboada",
+          "url": "https://www.sfu.ca/linguistics/about/people/faculty/taboada.html",
+          "text": "Rhetorical Structure Theory (RST) and discourse coherence annotation."
+        },
+        {
+          "name": "Nancy Hedberg",
+          "url": "https://www.sfu.ca/~hedberg/",
+          "text": "Cognitive status and referring expressions across languages."
+        }
+      ]
+    },
+    {
+      "city": "Urbana-Champaign, United States",
+      "pin": "Maskharashvili",
+      "side": "right",
+      "lat": 40.10621,
+      "lon": -88.22617,
+      "university": "University of Illinois Urbana-Champaign",
+      "people": [
+        {
+          "name": "Aleksandre Maskharashvili",
+          "url": "https://linguistics.illinois.edu/directory/profile/am172",
+          "text": "LLM-based approaches to investigating discourse coherence."
+        }
+      ]
+    },
+    {
+      "city": "Edinburgh, United Kingdom",
+      "pin": "Rohde",
+      "side": "left",
+      "lat": 55.94519,
+      "lon": -3.18782,
+      "university": "University of Edinburgh",
+      "people": [
+        {
+          "name": "Hannah Rohde",
+          "url": "https://pragmatics.ppls.ed.ac.uk/~hannah/",
+          "text": "Broader perspectives on coherence and discourse processing."
+        }
+      ]
+    },
+    {
+      "city": "Oxford, United Kingdom",
+      "pin": "Altshuler",
+      "side": "right",
+      "lat": 51.76002,
+      "lon": -1.26387,
+      "university": "University of Oxford",
+      "people": [
+        {
+          "name": "Daniel Altshuler",
+          "url": "https://www.ling-phil.ox.ac.uk/people/daniel-altshuler",
+          "text": "Segmented Discourse Representation Theory (SDRT), especially for discourse structure and interpretation in literature."
+        }
+      ]
+    }
+  ],
+  "topics": [
+    "Computational Linguistics",
+    "Discourse & Coherence",
+    "Writing Assessment",
+    "Psycholinguistics",
+    "Language & HCI"
+  ],
+  "research": [
+    {
+      "title": "Entity-based authorship in human-AI co-writing",
+      "text": "Measuring who introduces a story’s key people, places, and things, and testing whether this explains writers’ sense of ownership, and of the AI’s help with ideas, beyond what sentence counts show.",
+      "topics": [
+        "Computational Linguistics",
+        "Language & HCI"
+      ]
+    },
+    {
+      "title": "Computational discourse coherence",
+      "text": "Modeling discourse organization, topic development, and information flow in writing through entity-based and discourse-relation-based approaches. I currently compare how writers and AI tie new entities into a story through cause-effect, contiguity, and resemblance relations.",
+      "topics": [
+        "Computational Linguistics",
+        "Discourse & Coherence"
+      ]
+    },
+    {
+      "title": "Human-computer interaction for writing",
+      "text": "Exploring how people think, write, and learn with AI systems and language technologies.",
+      "topics": [
+        "Language & HCI",
+        "Psycholinguistics"
+      ]
+    },
+    {
+      "title": "Writing assessment and educational NLP",
+      "text": "Studying how computational methods and AI tools can support evaluation, feedback, and writer development.",
+      "topics": [
+        "Writing Assessment"
+      ]
+    }
+  ],
+  "showDemo": true,
+  "education": [
+    {
+      "school": "University of Illinois Urbana-Champaign",
+      "url": "https://illinois.edu/",
+      "logo": "uiuc.jpg",
+      "degree": "Ph.D., Linguistics (Computational Linguistics track)",
+      "dates": "2025–2030 expected",
+      "city": "Urbana-Champaign, United States",
+      "pin": "Illinois",
+      "side": "left",
+      "lat": 40.10621,
+      "lon": -88.22617,
+      "building": "Literatures, Cultures & Linguistics Building",
+      "mapSearch": "707 S Mathews Ave, Urbana, IL 61801"
+    },
+    {
+      "school": "University of Chicago",
+      "url": "https://www.uchicago.edu/",
+      "logo": "uchicago.jpg",
+      "degree": "Visiting Student, Computer Science (hosted by Prof. Mina Lee)",
+      "dates": "2026",
+      "city": "Chicago, United States",
+      "pin": "UChicago",
+      "side": "right",
+      "lat": 41.79065,
+      "lon": -87.60282,
+      "building": "Computer Science, John Crerar Library",
+      "mapSearch": "John Crerar Library, 5730 S Ellis Ave, Chicago"
+    },
+    {
+      "school": "Simon Fraser University",
+      "url": "https://www.sfu.ca/",
+      "logo": "sfu.jpg",
+      "degree": "B.Sc., Statistics major and Linguistics minor",
+      "dates": "2018–2024",
+      "city": "Burnaby (Greater Vancouver), Canada",
+      "pin": "SFU",
+      "side": "right",
+      "lat": 49.28017,
+      "lon": -122.91678,
+      "building": "Burnaby campus",
+      "mapSearch": "Simon Fraser University, Burnaby"
+    },
+    {
+      "school": "University of British Columbia",
+      "url": "https://www.ubc.ca/",
+      "logo": "ubc.jpg",
+      "degree": "M.Ed., Education (Applied Linguistics)",
+      "dates": "2015–2018",
+      "city": "Vancouver, Canada",
+      "pin": "UBC",
+      "side": "left",
+      "lat": 49.26398,
+      "lon": -123.25295,
+      "building": "Faculty of Education, Neville Scarfe Building",
+      "mapSearch": "Neville Scarfe Building, 2125 Main Mall, Vancouver"
+    }
+  ],
+  "news": [
+    {
+      "year": "2026",
+      "text": "Visiting student in Computer Science at the University of Chicago."
+    },
+    {
+      "year": "2026",
+      "text": "Presenting research on linguistic and cognitive empowerment via human-computer interaction datasets in the age of LLMs at the SIG Writing Research School 2026 in Zürich, Switzerland."
+    }
+  ],
+  "publications": [
+    {
+      "title": "A Latent Dirichlet Allocation Approach to Understanding Students’ Perceptions of Automated Writing Evaluation",
+      "url": "https://doi.org/10.1016/j.caeo.2024.100194",
+      "authors": "Joshua Wilson*, **Saimou Zhang***, Corey Palermo, Tania Cruz Cordero, Fan Zhang, Matthew C. Myers, Andrew Potter, Halley Eacker, Jessica Coles",
+      "venue": "Computers and Education Open, 2024. *Co-first authors.",
+      "year": "2024",
+      "topics": [
+        "Writing Assessment"
+      ]
+    },
+    {
+      "title": "Middle School Teachers’ Implementation and Perceptions of Automated Writing Evaluation",
+      "url": "https://doi.org/10.1016/j.caeo.2024.100231",
+      "authors": "Joshua Wilson, Amanda Delgado, Corey Palermo, Tania Cruz Cordero, Matthew C. Myers, Halley Eacker, Andrew Potter, Jessica Coles, **Saimou Zhang**",
+      "venue": "Computers and Education Open, 2024.",
+      "year": "2024",
+      "topics": [
+        "Writing Assessment"
+      ]
+    },
+    {
+      "title": "Relationships Between Teachers' Perceptions and Use of AWE and Gains in Students' Writing Performance",
+      "url": "https://doi.org/10.4324/9781003397618",
+      "authors": "Amanda Delgado, Joshua Wilson, Corey Palermo, Tania Cruz Cordero, Matthew C. Myers, Halley Eacker, Andrew Potter, Jessica Coles, **Saimou Zhang**",
+      "venue": "In _Routledge International Handbook of Automated Essay Evaluation_, 2024.",
+      "year": "2024",
+      "topics": [
+        "Writing Assessment"
+      ]
+    }
+  ],
+  "contact": "I’m happy to connect on topics related to discourse coherence, writing studies, the interface of NLP and HCI, and AI for education."
+}

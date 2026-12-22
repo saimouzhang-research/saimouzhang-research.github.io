@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <!-- Only this site's own scripts run here, and they can only talk to this site and GitHub -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Edit my page</title>
+  <link rel="stylesheet" href="site/edit.css" />
+</head>
+<body>
+  <header>
+    <h1>Edit my page</h1>
+    <p id="status" role="status">Loading…</p>
+    <div class="actions">
+      <button type="button" id="toggle" aria-pressed="false">Show preview</button>
+      <button type="button" id="discard" disabled>Discard changes</button>
+      <button type="button" id="publish" class="main" disabled>Publish</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="form">
+      <p class="hint">Nothing goes live until you press Publish. In longer texts you can write **bold**, _italic_ and [link words](https://address).</p>
+      <div id="sections"></div>
+    </div>
+    <iframe id="preview" src="index.html?draft" title="Preview of your page"></iframe>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Publish your changes</h2>
+    <div id="key-step">
+      <p>GitHub needs a key that proves the page is yours. You set it up once.</p>
+      <ol>
+        <li><a id="key-link" target="_blank" rel="noopener">Create a key on GitHub</a>. The name and permission are already filled in.</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b id="repo-name"></b>.</li>
+        <li>Press <b>Generate token</b>, copy the key and paste it here.</li>
+      </ol>
+      <label for="key">Key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" />
+      <label class="check"><input id="remember" type="checkbox" /> Remember it in this browser (only on your own computer)</label>
+    </div>
+    <p id="key-saved" hidden>Your key is saved in this browser. <button type="button" id="forget" class="link">Remove it</button></p>
+    <p id="problem" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" id="confirm" class="main">Publish now</button>
+    </div>
+    <details>
+      <summary>Publish without a key</summary>
+      <p>Press Copy, <a id="manual-link" target="_blank" rel="noopener">open the content file on GitHub</a>, select everything there, paste, and press <b>Commit changes</b>. New images can't be added this way.</p>
+      <button type="button" id="copy">Copy</button>
+    </details>
+  </dialog>
+
+  <script src="site/render.js"></script>
+  <script src="site/edit.js"></script>
+</body>
+</html>
