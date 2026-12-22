@@ -14,8 +14,8 @@
       if (node.innerHTML !== fresh.innerHTML) node.replaceChildren(fresh.content);
     }
     window.setGlobeViews?.(views);
-    const demo = document.getElementById("coherence");
-    demo.hidden = !content.showCoherenceDemo;
+    const demo = document.getElementById("demo");
+    demo.hidden = !content.showDemo;
     markTopic();
   };
 
