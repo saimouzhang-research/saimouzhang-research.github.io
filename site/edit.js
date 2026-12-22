@@ -23,7 +23,7 @@
       fields: [{ key: "people", label: "People", type: "list", one: "person", name: p => p.name, fields: [t("name", "Name"), t("url", "Their university or personal page", { url: true }), long("text", "How they shaped your thinking")] },
         t("university", "University"), ...position] },
     { title: "Topics", list: "topics", one: "topic", plain: true, short: true },
-    { title: "Research", list: "research", one: "research area", name: r => r.title, fields: [t("title", "Title"), long("text", "Text"), topics], after: [{ key: "showDemo", label: "Show the “Who wrote this story?” demo", type: "check" }] },
+    { title: "Research", list: "research", one: "research area", name: r => r.title, fields: [t("title", "Title"), long("text", "Text"), topics] },
     { title: "Education", list: "education", one: "school", name: e => e.school, fields: [t("school", "School"), t("url", "School page", { url: true }), t("degree", "Degree or role"), t("dates", "Dates"), { key: "logo", label: "Logo", type: "image" }, ...position, t("building", "Building"), t("mapSearch", "Address for the map link")] },
     { title: "News", list: "news", one: "news item", name: n => n.text, fields: [t("year", "Year"), long("text", "Text")] },
     { title: "Publications", list: "publications", one: "publication", name: p => p.title, fields: [t("title", "Title"), t("url", "Link to the paper", { url: true }), long("authors", "Authors", { note: "Put your own name between ** and ** to make it bold." }), t("venue", "Journal or book"), t("year", "Year"), topics] },
